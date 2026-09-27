@@ -1,0 +1,48 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { navLinks } from '../data.js';
+
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  return (
+    <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
+      <div className="wrap header-inner">
+        <Link to="/" className="logo">EliteEstates</Link>
+
+        <nav className={`main-nav${open ? ' open' : ''}`}>
+          {navLinks.map((link) => (
+            <Link key={link.label} to={`/${link.href}`} onClick={() => setOpen(false)}>
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="header-actions">
+          <a href="mailto:info@realestatepro.com" aria-label="Email us" className="icon-btn">
+            <i className="fa-regular fa-envelope"></i>
+          </a>
+          <a href="tel:+1234567890" aria-label="Call us" className="icon-btn">
+            <i className="fa-solid fa-phone"></i>
+          </a>
+          <button
+            className="nav-toggle"
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
