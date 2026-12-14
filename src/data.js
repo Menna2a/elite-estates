@@ -8,6 +8,8 @@ export const navLinks = [
 export const listings = [
   {
     slug: 'crystal-bay-residences',
+    type: 'Apartment',
+    tag: 'Waterfront',
     name: 'Crystal Bay Residences',
     location: 'Jumeirah, Dubai',
     price: '300,000',
@@ -28,6 +30,8 @@ export const listings = [
   },
   {
     slug: 'oakwood-estates',
+    type: 'Villa',
+    tag: 'Family Living',
     name: 'Oakwood Estates',
     location: 'Jumeirah, Dubai',
     price: '300,000',
@@ -48,6 +52,8 @@ export const listings = [
   },
   {
     slug: 'evergreen-heights',
+    type: 'Apartment',
+    tag: 'High Yield',
     name: 'Evergreen Heights',
     location: 'Jumeirah, Dubai',
     price: '300,000',
@@ -182,4 +188,24 @@ export const footerColumns = [
   { title: 'Email', lines: ['info@realestatepro.com'], href: 'mailto:info@realestatepro.com' },
   { title: 'Phone', lines: ['+1 234 567 890'], href: 'tel:+1234567890' },
   { title: 'Timings', lines: ['Monday - Saturday', '9AM - 8PM'] },
+];
+
+export const propertyTypes = ['Apartment', 'Villa', 'Townhouse', 'Penthouse'];
+
+// Placeholder figures — replace with your real numbers before launch.
+export const heroStats = [
+  { value: 1200, suffix: '+', label: 'Properties sold' },
+  { value: 98, suffix: '%', label: 'Client satisfaction' },
+  { value: 15, suffix: '+', label: 'Years of experience' },
+];
+
+export const marqueeAreas = [
+  'Palm Jumeirah',
+  'Downtown Dubai',
+  'Dubai Marina',
+  'Jumeirah Beach Residence',
+  'Business Bay',
+  'Saadiyat Island',
+  'Dubai Hills Estate',
+  'Al Reem Island',
 ];

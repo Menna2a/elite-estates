@@ -1,11 +1,14 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { listings } from '../data.js';
 import ImageWithFallback from '../components/ImageWithFallback.jsx';
 import Reveal from '../components/Reveal.jsx';
+import Lightbox from '../components/Lightbox.jsx';
 
 export default function ListingDetail() {
   const { slug } = useParams();
   const listing = listings.find((l) => l.slug === slug);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
 
   if (!listing) {
     return (
@@ -27,6 +30,10 @@ export default function ListingDetail() {
           alt={listing.name}
           className="detail-hero-img"
         />
+        <div className="detail-hero-shade" aria-hidden="true"></div>
+        <button type="button" className="detail-hero-btn" onClick={() => setLightboxIndex(0)}>
+          <i className="fa-solid fa-images"></i> View all {listing.images.length} photos
+        </button>
       </div>
 
       <section className="section detail-section">
@@ -42,9 +49,9 @@ export default function ListingDetail() {
             </p>
 
             <div className="detail-stats">
-              <div><span>{listing.beds}</span><small>Beds</small></div>
-              <div><span>{listing.baths}</span><small>Baths</small></div>
-              <div><span>{listing.area}</span><small>Area</small></div>
+              <div><i className="fa-solid fa-bed"></i><span>{listing.beds}</span><small>Beds</small></div>
+              <div><i className="fa-solid fa-bath"></i><span>{listing.baths}</span><small>Baths</small></div>
+              <div><i className="fa-solid fa-ruler-combined"></i><span>{listing.area}</span><small>Area</small></div>
             </div>
 
             <p className="detail-description">{listing.description}</p>
@@ -52,12 +59,20 @@ export default function ListingDetail() {
             <h3>Gallery</h3>
             <div className="detail-gallery">
               {listing.images.map((src, i) => (
-                <ImageWithFallback
+                <button
+                  type="button"
                   key={src}
-                  src={src}
-                  alt={`${listing.name} photo ${i + 1}`}
-                  className="detail-gallery-img"
-                />
+                  className="detail-gallery-item"
+                  onClick={() => setLightboxIndex(i)}
+                  aria-label={`Open photo ${i + 1} of ${listing.images.length}`}
+                >
+                  <ImageWithFallback
+                    src={src}
+                    alt={`${listing.name} photo ${i + 1}`}
+                    className="detail-gallery-img"
+                  />
+                  <span className="detail-gallery-zoom"><i className="fa-solid fa-magnifying-glass-plus"></i></span>
+                </button>
               ))}
             </div>
 
@@ -87,6 +102,16 @@ export default function ListingDetail() {
           </Reveal>
         </div>
       </section>
+
+      {lightboxIndex !== null && (
+        <Lightbox
+          images={listing.images}
+          index={lightboxIndex}
+          alt={listing.name}
+          onChange={setLightboxIndex}
+          onClose={() => setLightboxIndex(null)}
+        />
+      )}
     </>
   );
 }

@@ -5,9 +5,14 @@ import { navLinks } from '../data.js';
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 10);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(window.scrollY / max, 1) : 0);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -16,7 +21,10 @@ export default function Header() {
   return (
     <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
       <div className="wrap header-inner">
-        <Link to="/" className="logo">EliteEstates</Link>
+        <Link to="/" className="logo">
+          <span className="logo-mark"><i className="fa-solid fa-building"></i></span>
+          Elite<span className="logo-accent">Estates</span>
+        </Link>
 
         <nav className={`main-nav${open ? ' open' : ''}`}>
           {navLinks.map((link) => (
@@ -43,6 +51,7 @@ export default function Header() {
           </button>
         </div>
       </div>
+      <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true"></div>
     </header>
   );
 }
