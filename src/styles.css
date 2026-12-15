@@ -36,6 +36,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -45,6 +46,8 @@ body {
   background: var(--cream-100);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  /* Slide-in reveals start off-screen; don't let them cause sideways scroll. */
+  overflow-x: clip;
 }
 
 img {
@@ -775,44 +778,6 @@ h4 {
   color: var(--sage-700);
   font-size: 0.9rem;
   margin: 14px 0 0;
-}
-
-.contact-trust {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  margin-top: 56px;
-  padding-top: 40px;
-  border-top: 1px solid var(--stone-200);
-}
-.trust-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex: 1 1 220px;
-}
-.trust-item i {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--sage-100);
-  color: var(--sage-700);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.05rem;
-  flex-shrink: 0;
-}
-.trust-item strong {
-  display: block;
-  color: var(--ink-900);
-  font-size: 0.95rem;
-}
-.trust-item span {
-  display: block;
-  color: var(--ink-500);
-  font-size: 0.82rem;
-  margin-top: 2px;
 }
 
 .contact-map {
@@ -2446,12 +2411,6 @@ h4 {
     transform: rotate(360deg);
   }
 }
-.trust-item i {
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.trust-item:hover i {
-  transform: rotate(-10deg) scale(1.12);
-}
 .contact-map {
   border-radius: 20px;
 }
@@ -2786,5 +2745,87 @@ h4 {
   }
   .listing-card {
     transform: none !important;
+  }
+}
+
+/* ---------- FAQ ---------- */
+.faq {
+  background: var(--white);
+}
+.faq-list {
+  max-width: 820px;
+  display: grid;
+  gap: 14px;
+}
+.faq-item {
+  background: var(--cream-100);
+  border: 1px solid var(--stone-200);
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.faq-item[open] {
+  border-color: var(--gold-500);
+  box-shadow: 0 12px 30px rgba(20, 40, 45, 0.06);
+}
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  color: var(--ink-900);
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item summary i {
+  color: var(--gold-600);
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+.faq-item[open] summary i {
+  transform: rotate(45deg);
+}
+.faq-item summary:focus-visible {
+  outline: 2px solid var(--sage-600);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}
+.faq-item p {
+  margin: 0;
+  padding: 0 24px 22px;
+  color: var(--ink-500);
+  font-size: 0.95rem;
+}
+
+.footer-legal p {
+  margin: 0;
+}
+.footer-credit {
+  margin-top: 4px !important;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+@media (max-width: 680px) {
+  .faq-item summary {
+    padding: 18px;
+  }
+  .faq-item p {
+    padding: 0 18px 18px;
+  }
+}
+
+/* The mobile .wrap padding shorthand was zeroing the footer's vertical spacing. */
+@media (max-width: 960px) {
+  .site-footer .footer-top {
+    padding-bottom: 36px;
+  }
+  .site-footer .footer-cols {
+    padding-top: 36px;
+    padding-bottom: 36px;
   }
 }

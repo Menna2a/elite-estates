@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { listings } from '../data.js';
+import { contact, listings } from '../data.js';
 import ImageWithFallback from '../components/ImageWithFallback.jsx';
 import Reveal from '../components/Reveal.jsx';
 import Lightbox from '../components/Lightbox.jsx';
@@ -96,9 +96,9 @@ export default function ListingDetail() {
 
           <Reveal as="aside" direction="right" className="detail-sidebar">
             <p className="detail-price-label">Prices start from</p>
-            <p className="detail-price">$ {listing.price}</p>
+            <p className="detail-price">AED {listing.price}</p>
             <Link to="/#contact" className="btn btn-solid btn-block">Enquire Now</Link>
-            <a href="tel:+1234567890" className="btn btn-outline-dark btn-block">Call an agent</a>
+            <a href={`tel:${contact.phoneHref}`} className="btn btn-outline-dark btn-block">Call an agent</a>
           </Reveal>
         </div>
       </section>

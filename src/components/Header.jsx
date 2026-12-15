@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { navLinks } from '../data.js';
+import { contact, navLinks } from '../data.js';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -35,10 +35,10 @@ export default function Header() {
         </nav>
 
         <div className="header-actions">
-          <a href="mailto:info@realestatepro.com" aria-label="Email us" className="icon-btn">
+          <a href={`mailto:${contact.email}`} aria-label="Email us" className="icon-btn">
             <i className="fa-regular fa-envelope"></i>
           </a>
-          <a href="tel:+1234567890" aria-label="Call us" className="icon-btn">
+          <a href={`tel:${contact.phoneHref}`} aria-label="Call us" className="icon-btn">
             <i className="fa-solid fa-phone"></i>
           </a>
           <button

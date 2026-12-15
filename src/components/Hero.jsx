@@ -58,7 +58,7 @@ export default function Hero({ onSearch }) {
       <div className="wrap hero-content">
         <p className="eyebrow">
           <span className="eyebrow-pulse"></span>
-          <i className="fa-solid fa-location-dot"></i> Burj Al Arab, Dubai, UAE
+          <i className="fa-solid fa-location-dot"></i> Downtown Dubai, UAE
         </p>
         <h1>
           Discover Exceptional{' '}
@@ -96,7 +96,7 @@ export default function Hero({ onSearch }) {
             <label className="field-label" htmlFor="hero-location">
               <i className="fa-solid fa-location-dot"></i> Location
             </label>
-            <input id="hero-location" type="text" placeholder="e.g. Jumeirah" name="location" />
+            <input id="hero-location" type="text" placeholder="e.g. Dubai Marina" name="location" />
           </div>
           <div className="search-divider"></div>
           <div className="search-field">
@@ -116,9 +116,9 @@ export default function Hero({ onSearch }) {
           <div className="search-divider"></div>
           <div className="search-field">
             <label className="field-label" htmlFor="hero-budget">
-              <i className="fa-solid fa-dollar-sign"></i> Budget
+              <i className="fa-solid fa-wallet"></i> Budget
             </label>
-            <input id="hero-budget" type="text" placeholder="Determine your budget" name="budget" />
+            <input id="hero-budget" type="text" placeholder="Budget in AED" name="budget" />
           </div>
           <button type="submit" className="btn btn-gold search-submit">
             <i className="fa-solid fa-magnifying-glass"></i> Search

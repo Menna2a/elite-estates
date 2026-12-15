@@ -6,6 +6,7 @@ import WhyUs from '../components/WhyUs.jsx';
 import Invest from '../components/Invest.jsx';
 import RoiCalculator from '../components/RoiCalculator.jsx';
 import Testimonials from '../components/Testimonials.jsx';
+import Faq from '../components/Faq.jsx';
 import Contact from '../components/Contact.jsx';
 
 export default function Home() {
@@ -22,6 +23,7 @@ export default function Home() {
       <Invest />
       <RoiCalculator />
       <Testimonials />
+      <Faq />
       <Contact />
     </>
   );

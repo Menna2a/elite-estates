@@ -44,7 +44,7 @@ function ListingCard({ listing, saved, onToggleSave }) {
         <div className="listing-footer">
           <p className="listing-price">
             <small>From</small>
-            <strong>$ {listing.price}</strong>
+            <strong>AED {listing.price}</strong>
           </p>
           <Link to={`/listings/${listing.slug}`} className="listing-view-link">
             Details <i className="fa-solid fa-arrow-right"></i>

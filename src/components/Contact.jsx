@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import Reveal from './Reveal.jsx';
-import { trustSignals } from '../data.js';
 
 const initialForm = { fname: '', lname: '', email: '', phone: '' };
 
@@ -110,18 +109,6 @@ export default function Contact() {
             {note}
           </p>
         </Reveal>
-      </div>
-
-      <div className="wrap contact-trust">
-        {trustSignals.map((item) => (
-          <Reveal as="div" className="trust-item" key={item.title} delay={60}>
-            <i className={item.icon}></i>
-            <div>
-              <strong>{item.title}</strong>
-              <span>{item.detail}</span>
-            </div>
-          </Reveal>
-        ))}
       </div>
 
       <div className="wrap">

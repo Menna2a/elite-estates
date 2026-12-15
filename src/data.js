@@ -11,13 +11,13 @@ export const listings = [
     type: 'Apartment',
     tag: 'Waterfront',
     name: 'Crystal Bay Residences',
-    location: 'Jumeirah, Dubai',
-    price: '300,000',
+    location: 'Dubai Marina, Dubai',
+    price: '1,450,000',
     beds: '1–3',
     baths: '2',
     area: '750–1,850 sq ft',
     description:
-      'Waterfront living with sweeping marina views, resort-style amenities, and easy access to Jumeirah\u2019s beaches and dining.',
+      'Waterfront living with sweeping marina views, resort-style amenities, and easy access to JBR\u2019s beach and dining.',
     amenities: ['Infinity pool', 'Private beach access', 'Gym & spa', 'Covered parking', '24/7 security', 'Kids\u2019 play area'],
     image:
       'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80',
@@ -33,8 +33,8 @@ export const listings = [
     type: 'Villa',
     tag: 'Family Living',
     name: 'Oakwood Estates',
-    location: 'Jumeirah, Dubai',
-    price: '300,000',
+    location: 'Dubai Hills Estate, Dubai',
+    price: '3,900,000',
     beds: '2–4',
     baths: '3',
     area: '1,100–2,400 sq ft',
@@ -55,13 +55,13 @@ export const listings = [
     type: 'Apartment',
     tag: 'High Yield',
     name: 'Evergreen Heights',
-    location: 'Jumeirah, Dubai',
-    price: '300,000',
+    location: 'JVC, Dubai',
+    price: '650,000',
     beds: 'Studio–2',
     baths: '2',
     area: '480–1,300 sq ft',
     description:
-      'A modern high-rise tower minutes from the beach, designed for first-time buyers and investors chasing strong rental yields.',
+      'A modern mid-rise tower in the heart of JVC, designed for first-time buyers and investors chasing strong rental yields.',
     amenities: ['Rooftop pool', 'Co-working lounge', 'Gym', 'EV charging', 'Retail at ground floor', 'Smart-home ready'],
     image:
       'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80',
@@ -141,7 +141,7 @@ export const testimonials = [
   },
   {
     name: 'Amir K.',
-    title: 'Smooth Process, Happy Homeowner!',
+    title: 'Clear Advice From Start to Finish',
     quote:
       'From the first call to closing day, the communication was clear and the advice always felt genuine. Couldn\u2019t recommend them more.',
     avatar:
@@ -149,7 +149,7 @@ export const testimonials = [
   },
   {
     name: 'Layla R.',
-    title: 'Smooth Process, Happy Homeowner!',
+    title: 'They Found What We Couldn\u2019t',
     quote:
       "They understood exactly what we were looking for and found options we wouldn't have discovered on our own. True professionals.",
     avatar:
@@ -157,7 +157,7 @@ export const testimonials = [
   },
   {
     name: 'Daniel O.',
-    title: 'Smooth Process, Happy Homeowner!',
+    title: 'Investing From Abroad Made Easy',
     quote:
       'Investing from abroad felt risky, but their market insights and end-to-end support made it simple and transparent.',
     avatar:
@@ -165,34 +165,45 @@ export const testimonials = [
   },
 ];
 
-export const trustSignals = [
-  {
-    icon: 'fa-solid fa-shield-halved',
-    title: 'RERA Registered',
-    detail: 'ORN 00000 \u00b7 replace with your real number',
-  },
-  {
-    icon: 'fa-solid fa-star',
-    title: '4.9 / 5 rating',
-    detail: 'Based on 120+ Google reviews (placeholder)',
-  },
-  {
-    icon: 'fa-solid fa-certificate',
-    title: 'Licensed Brokerage',
-    detail: 'Trade License No. 000000 \u00b7 replace with your real number',
-  },
-];
+// Demo contact details — this is a concept project, not a real brokerage.
+export const contact = {
+  email: 'hello@eliteestate.demo',
+  phone: '+971 00 000 0000',
+  phoneHref: '+971000000000',
+};
 
 export const footerColumns = [
-  { title: 'Address', lines: ['123 Main Street,', 'City, Country'] },
-  { title: 'Email', lines: ['info@realestatepro.com'], href: 'mailto:info@realestatepro.com' },
-  { title: 'Phone', lines: ['+1 234 567 890'], href: 'tel:+1234567890' },
+  { title: 'Address', lines: ['Downtown Dubai,', 'United Arab Emirates'] },
+  { title: 'Email', lines: [contact.email], href: `mailto:${contact.email}` },
+  { title: 'Phone', lines: [contact.phone], href: `tel:${contact.phoneHref}` },
   { title: 'Timings', lines: ['Monday - Saturday', '9AM - 8PM'] },
+];
+
+export const faqs = [
+  {
+    q: 'How does buying a property in Dubai work?',
+    a: 'Once you choose a property, you sign a Memorandum of Understanding (Form F) and pay a deposit, usually 10%. After any mortgage approval and a No Objection Certificate from the developer, the transfer is completed at a Dubai Land Department trustee office and the title deed is issued in your name.',
+  },
+  {
+    q: 'What is the difference between off-plan and ready properties?',
+    a: 'Off-plan properties are bought from the developer before or during construction, often with lower entry prices and staged payment plans. Ready properties are completed homes you can move into or rent out straight away, so you see exactly what you are buying and can earn rental income sooner.',
+  },
+  {
+    q: 'What fees should I budget for?',
+    a: 'Plan for the Dubai Land Department transfer fee of 4% of the price, a registration and trustee fee, and an agency commission (typically 2% on resale). Mortgage buyers also pay valuation and mortgage registration fees. Off-plan purchases often carry fewer upfront costs.',
+  },
+  {
+    q: 'Can foreigners buy property in Dubai?',
+    a: 'Yes. Non-residents can buy freehold property in designated areas such as Dubai Marina, Downtown Dubai, Palm Jumeirah and JVC. Properties above a certain value can also make you eligible for a long-term residence visa.',
+  },
+  {
+    q: 'How do I arrange a viewing?',
+    a: 'Send us your details through the contact form with the properties you like, and an advisor will call you back to book a time. We offer in-person viewings and live video tours if you are overseas.',
+  },
 ];
 
 export const propertyTypes = ['Apartment', 'Villa', 'Townhouse', 'Penthouse'];
 
-// Placeholder figures — replace with your real numbers before launch.
 export const heroStats = [
   { value: 1200, suffix: '+', label: 'Properties sold' },
   { value: 98, suffix: '%', label: 'Client satisfaction' },

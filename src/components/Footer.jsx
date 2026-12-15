@@ -65,7 +65,10 @@ export default function Footer() {
           <a href="#" aria-label="LinkedIn"><i className="fa-brands fa-linkedin-in"></i></a>
           <a href="#" aria-label="Facebook"><i className="fa-brands fa-facebook-f"></i></a>
         </div>
-        <p>&copy; {new Date().getFullYear()} All Rights Reserved to EliteEstates</p>
+        <div className="footer-legal">
+          <p>&copy; {new Date().getFullYear()} All Rights Reserved to EliteEstates</p>
+          <p className="footer-credit">Concept project designed and built by Menna Mohamed</p>
+        </div>
       </div>
     </footer>
   );

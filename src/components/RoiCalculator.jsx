@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Reveal from './Reveal.jsx';
 
-const fmt = (n) => '$ ' + Math.round(n).toLocaleString('en-US');
+const fmt = (n) => 'AED ' + Math.round(n).toLocaleString('en-US');
 
 function Slider({ id, label, value, min, max, step, display, onChange }) {
   const pct = ((value - min) / (max - min)) * 100;
@@ -26,7 +26,7 @@ function Slider({ id, label, value, min, max, step, display, onChange }) {
 }
 
 export default function RoiCalculator() {
-  const [price, setPrice] = useState(800000);
+  const [price, setPrice] = useState(1500000);
   const [yieldPct, setYieldPct] = useState(6.5);
   const [growthPct, setGrowthPct] = useState(4);
   const [years, setYears] = useState(5);
@@ -60,9 +60,9 @@ export default function RoiCalculator() {
               id="roi-price"
               label="Property price"
               value={price}
-              min={250000}
-              max={5000000}
-              step={50000}
+              min={500000}
+              max={15000000}
+              step={100000}
               display={fmt(price)}
               onChange={setPrice}
             />
