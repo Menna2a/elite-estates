@@ -204,12 +204,6 @@ export const faqs = [
 
 export const propertyTypes = ['Apartment', 'Villa', 'Townhouse', 'Penthouse'];
 
-export const heroStats = [
-  { value: 1200, suffix: '+', label: 'Properties sold' },
-  { value: 98, suffix: '%', label: 'Client satisfaction' },
-  { value: 15, suffix: '+', label: 'Years of experience' },
-];
-
 export const marqueeAreas = [
   'Palm Jumeirah',
   'Downtown Dubai',

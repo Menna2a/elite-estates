@@ -7,54 +7,6 @@ export const prefersReducedMotion = () =>
 const canHover = () =>
   typeof window !== 'undefined' && window.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
 
-/** True once the element has scrolled into view (fires once). */
-export function useInView(options = { threshold: 0.3 }) {
-  const ref = useRef(null);
-  const [inView, setInView] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (typeof IntersectionObserver === 'undefined') {
-      setInView(true);
-      return;
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setInView(true);
-        observer.disconnect();
-      }
-    }, options);
-    observer.observe(el);
-    return () => observer.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  return [ref, inView];
-}
-
-/** Animates a number from 0 to `target` once `start` becomes true. */
-export function useCountUp(target, start, duration = 1600) {
-  const [value, setValue] = useState(0);
-
-  useEffect(() => {
-    if (!start) return;
-    if (prefersReducedMotion()) {
-      setValue(target);
-      return;
-    }
-    const t0 = Date.now();
-    const id = setInterval(() => {
-      const p = Math.min((Date.now() - t0) / duration, 1);
-      setValue(Math.round(target * (1 - Math.pow(1 - p, 3))));
-      if (p >= 1) clearInterval(id);
-    }, 16);
-    return () => clearInterval(id);
-  }, [target, start, duration]);
-
-  return value;
-}
-
 /** Saved listings, persisted in localStorage. */
 export function useFavorites() {
   const [favorites, setFavorites] = useState(() => {

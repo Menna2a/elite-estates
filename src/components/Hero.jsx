@@ -1,26 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { heroStats, propertyTypes } from '../data.js';
-import { prefersReducedMotion, useCountUp, useInView } from '../hooks.js';
+import { propertyTypes } from '../data.js';
+import { prefersReducedMotion } from '../hooks.js';
 
 const rotatingWords = ['Homes', 'Villas', 'Penthouses', 'Investments'];
-
-function Stat({ value, suffix, label, start }) {
-  const n = useCountUp(value, start);
-  return (
-    <div className="hero-stat">
-      <strong>
-        {n.toLocaleString()}
-        <span>{suffix}</span>
-      </strong>
-      <small>{label}</small>
-    </div>
-  );
-}
 
 export default function Hero({ onSearch }) {
   const heroRef = useRef(null);
   const [wordIndex, setWordIndex] = useState(0);
-  const [statsRef, statsInView] = useInView({ threshold: 0.4 });
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -81,12 +67,6 @@ export default function Hero({ onSearch }) {
           <a href="#roi" className="btn btn-glass">
             <i className="fa-solid fa-calculator"></i> Estimate Returns
           </a>
-        </div>
-
-        <div className="hero-stats" ref={statsRef}>
-          {heroStats.map((s) => (
-            <Stat key={s.label} {...s} start={statsInView} />
-          ))}
         </div>
       </div>
 
